@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Connections Explorer</title>
+  <!-- apply the saved light/dark choice before anything is drawn -->
+  <script>try { var t = localStorage.getItem("gce-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="vendor/d3.v7.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Global Connections Explorer</h1>
+      <p class="app-sub">International Circular Materials Network · 2025 archive · all dates and times in UTC</p>
+    </div>
+    <div class="header-right">
+      <div id="data-status" class="data-status" aria-live="polite">Loading…</div>
+      <div id="theme-slot"></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Filters"></aside>
+
+    <main class="views">
+      <!-- always visible: sets the dates for every view -->
+      <section id="timeline" class="card" aria-label="Message activity timeline"></section>
+
+      <!-- sticky: choose the view below, and see the current scope -->
+      <nav id="viewnav" class="viewnav" aria-label="Views and current scope"></nav>
+
+      <!-- one view at a time; selections and filters carry across all of them -->
+      <section id="compare" class="card view-card" aria-label="Investigation questions"></section>
+      <section id="map" class="card view-card" aria-label="Geographical flows"></section>
+      <section id="network" class="card view-card" aria-label="Communication network"></section>
+      <section id="tree" class="card view-card" aria-label="Organization tree"></section>
+
+      <!-- always visible: the source rows behind whatever is selected -->
+      <section id="evidence" class="card" aria-label="Evidence records"></section>
+    </main>
+  </div>
+
+  <div id="loading" class="loading">
+    <div class="loading-box">
+      <h2>Loading the 2025 archive</h2>
+      <p id="loading-msg">Starting…</p>
+    </div>
+  </div>
+</body>
+</html>

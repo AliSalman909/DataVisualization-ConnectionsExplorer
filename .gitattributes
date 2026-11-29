@@ -1,0 +1,12 @@
+# Keep data files byte-for-byte identical on every machine, so the SHA-256 fingerprints
+# in platform/data/manifest.json (and the README) match what is checked out.
+*.csv   -text
+*.json  -text
+*.md    text eol=lf
+*.js    text eol=lf
+*.mjs   text eol=lf
+*.py    text eol=lf
+*.html  text eol=lf
+*.css   text eol=lf
+*.png   binary
+*.pdf   binary

@@ -1,0 +1,56 @@
+# Performance note
+
+The platform loads and filters the **full dataset**: all 218,291 messages, 13,618 trips, 2,250 shipments, 47 events, 1,259 check-ins and 24,012 accounts. Nothing is sampled or pre-aggregated.
+
+## Device and browser
+| | |
+|---|---|
+| Laptop | HP 250 15.6 inch G10 Notebook PC |
+| CPU | 13th Gen Intel Core i5-1334U (10 cores, 12 threads) |
+| Memory | 15.7 GB |
+| OS | Windows 11 Pro (10.0.26200) |
+| Browser | Chrome 158 (headless, driven through the DevTools protocol in real time) |
+| Power | on battery during the measurement |
+| Server | `python -m http.server` on the same machine |
+
+## How it was measured
+- `node --no-warnings analysis/measure_timing.mjs` loads the page **3 times with the browser cache disabled**, so the data files are fetched every time. It runs the built-in timing test after each load and reports the median of the three runs.
+- **Load times** come from `performance.now()` marks in `js/data.js` and `js/main.js`.
+- **Interaction times** run from the moment a filter or selection changes until the browser has painted the result (two animation frames). They include filtering, D3 re-rendering of every linked view, and layout.
+- **The same test can be run by hand on any machine:** click **Timing test** in the header. The dialog lists every step and offers "Copy as text".
+
+## Results (median of 3 cold loads)
+| Load | Time |
+|---|---|
+| Fetch the 11.3 MB of preprocessed data | 127 ms |
+| Parse and index (typed arrays, lookups) | 247 ms |
+| First render of all views | 143 ms |
+| **Page ready, from navigation start** | **0.62 s** (runs: 0.62, 0.45, 1.30 s) |
+
+| Interaction (click → painted) | Time |
+|---|---|
+| Timeline: select H1 | 73 ms |
+| Timeline: pin H1 as A, select H2 | 121 ms |
+| Sidebar: organization = Dispatch Exchange | 250 ms |
+| Sidebar: project = J04 members | 225 ms |
+| Sidebar: topic = methods | 170 ms |
+| Reset all filters | 232 ms |
+| Map: switch to shipments | 136 ms |
+| Map: group by country | 78 ms |
+| Map: back to trips by city | 134 ms |
+| Map: select Port Alder | 168 ms |
+| Network: select Meridian Lab → Dispatch Exchange | 200 ms |
+| Network: unit level (24×24) | 199 ms |
+| Tree: snapshot 1 Jul | 132 ms |
+| Comparison: Q2 cities tab | 116 ms |
+| Evidence: search text "calibration" | 100 ms |
+| Reset all filters | 113 ms |
+| **Median / slowest** | **136 ms / 250 ms** |
+
+A later run in a warm browser tab (the dialog's own run) gave a 0.56 s page load and a median of **67 ms** (slowest 233 ms) for the same interactions. Times vary with what else the laptop is doing; every figure stayed under a quarter of a second.
+
+## Why it is fast enough
+- **Preprocessing** (`scripts/preprocess.py`) stores each of the 7,313 distinct message texts once, so the browser downloads 11.3 MB instead of 31.6 MB.
+- **Messages sit in typed arrays** (one per column), and they are in time order, so a date range is one contiguous slice found through a per-day index rather than a scan.
+- A filter change recomputes about 5 ms of counts (measured in Node by `analysis/check_platform.mjs`). The rest of each interaction is D3 redrawing the views and the browser painting.
+- The evidence table renders 200 rows at a time ("show 200 more"). The map draws the largest flows (the rule is stated under it), with every row still listed in the evidence panel.

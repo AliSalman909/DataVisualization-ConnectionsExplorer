@@ -1,0 +1,87 @@
+{
+ "built_utc": "2026-11-28T20:19:26Z",
+ "python": "3.13.5",
+ "raw_dir": "C:\\Users\\Ali's HP\\Desktop\\DataViz-A3\\Assignment-3-Dataset\\data",
+ "raw_files": {
+  "countries": {
+   "rows": 6,
+   "sha256": "f25fbd6d1ae54888e3ced0b15010b45260fa72c56c7a85cf5e352634ac1f7c94"
+  },
+  "locations": {
+   "rows": 24,
+   "sha256": "85dc8336979ee8fab78e56a401f79866a10d3f3074b64c0d2022689d543560bc"
+  },
+  "organizations": {
+   "rows": 40,
+   "sha256": "f3aabbcb03d2014d325e8794d6ba35fb9bf0de669b90a01fa30ebe2aa534589c"
+  },
+  "people": {
+   "rows": 24012,
+   "sha256": "24e3789b38d09a42e66af360d85fb507a3a981fde6ede16b0016ad531bfbe625"
+  },
+  "projects": {
+   "rows": 4,
+   "sha256": "3e57d998b5d4bd6bf42ebfe23f0e67fd8a29bbaa06966d02f1ef624c9ba83cc2"
+  },
+  "memberships": {
+   "rows": 3310,
+   "sha256": "a8808df52e6ce325477b7d0cb9d8883032506f1989548bbe7fbbfb23f26690f6"
+  },
+  "conversations": {
+   "rows": 218291,
+   "sha256": "01f8fb72dde648b3567d511c86203e8935e1301ff9b9f3ecbc98484b74d4a003"
+  },
+  "tags": {
+   "rows": 218291,
+   "sha256": "4583a9abb4fa2456bb7de1475fa50cd43996c852b9aa4bf7e8285b533c12c761"
+  },
+  "mentions": {
+   "rows": 64082,
+   "sha256": "0a9150d6493fd682b9658eea6a96c3c2f5bbbb26af8b9f5c0275de643388cda7"
+  },
+  "trips": {
+   "rows": 13618,
+   "sha256": "185bcf0b6db4dd66e376a45ab2acdeee04929423bac759eb1fccd1e9730efb99"
+  },
+  "shipments": {
+   "rows": 2250,
+   "sha256": "fdd0a1ba05230d2fc0d3302df3b91bd801295c3bb167889ca540658dd0351f4d"
+  },
+  "events": {
+   "rows": 47,
+   "sha256": "aa88c67ad4f47ac9030bdc3f83143b15871438896ccc223dba8164c2bd3d7193"
+  },
+  "attendance": {
+   "rows": 1259,
+   "sha256": "1131ca12275621d949ed34131d8aa06cee55b882049f04567577bc1ec398a27a"
+  }
+ },
+ "date_formats_found": {
+  "M/D/YYYY": 35349
+ },
+ "checks": "headers, unique keys, joins, categories, org levels, one topic and at most one place per message, message id sequence and time order, channel matches sender type, all dates inside [2025-01-01, 2026-01-01), arrival >= departure, receipt >= dispatch, quantity > 0, membership end > start, no overlapping memberships for the same person and project",
+ "summary": {
+  "people": 24000,
+  "service_accounts": 12,
+  "messages": 218291,
+  "distinct_texts": 7313,
+  "messages_with_place": 64082,
+  "trips": 13618,
+  "shipments": 2250,
+  "equipment_units": 11651,
+  "events": 47,
+  "checkins": 1259,
+  "memberships": 3310
+ },
+ "outputs": {
+  "attendance.csv": 15127,
+  "events.csv": 1841,
+  "memberships.csv": 115889,
+  "messages.csv": 8920256,
+  "meta.json": 9563,
+  "people.csv": 738809,
+  "shipments.csv": 107561,
+  "texts.json": 628699,
+  "trips.csv": 724509
+ }
+}

@@ -1,0 +1,16 @@
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Course material (the assignment brief is not ours to publish)
+Assignment-3 (1).pdf
+
+# Raw dataset: shared separately (the preprocessed copy in platform/data/ is kept)
+Assignment-3-Dataset/

@@ -1,0 +1,527 @@
+{
+ "window": {
+  "start": "2025-01-01",
+  "end_exclusive": "2026-01-01",
+  "timezone": "UTC"
+ },
+ "codes": {
+  "messages.channel": [
+   "direct",
+   "renewal-monitor"
+  ],
+  "messages.topic": [
+   "methods",
+   "administration",
+   "field-operations",
+   "repair-passport"
+  ],
+  "messages.n": "message number; conversation_id = 'M' + n zero-padded to 6 digits",
+  "messages.ts": "send time, Unix seconds UTC",
+  "messages.text_id": "index into texts.json",
+  "memberships.end": "exclusive; ongoing=1 means blank in source, set to window end"
+ },
+ "countries": [
+  {
+   "id": "C01",
+   "name": "Orvessa"
+  },
+  {
+   "id": "C02",
+   "name": "Talmere"
+  },
+  {
+   "id": "C03",
+   "name": "Venora"
+  },
+  {
+   "id": "C04",
+   "name": "Avelis"
+  },
+  {
+   "id": "C05",
+   "name": "Darsen"
+  },
+  {
+   "id": "C06",
+   "name": "Istrava"
+  }
+ ],
+ "locations": [
+  {
+   "id": "L01",
+   "country_id": "C01",
+   "name": "Port Alder",
+   "tier": "hub",
+   "lon": -35.0,
+   "lat": 35.0,
+   "residents": 966
+  },
+  {
+   "id": "L02",
+   "country_id": "C01",
+   "name": "Wrenford",
+   "tier": "secondary",
+   "lon": -33.8,
+   "lat": 35.45,
+   "residents": 1024
+  },
+  {
+   "id": "L03",
+   "country_id": "C01",
+   "name": "Greywick",
+   "tier": "secondary",
+   "lon": -34.55,
+   "lat": 36.25,
+   "residents": 1013
+  },
+  {
+   "id": "L04",
+   "country_id": "C01",
+   "name": "Stonebay",
+   "tier": "secondary",
+   "lon": -33.25,
+   "lat": 36.6,
+   "residents": 997
+  },
+  {
+   "id": "L05",
+   "country_id": "C02",
+   "name": "Crown Quay",
+   "tier": "hub",
+   "lon": -30.0,
+   "lat": 35.0,
+   "residents": 998
+  },
+  {
+   "id": "L06",
+   "country_id": "C02",
+   "name": "Millhaven",
+   "tier": "secondary",
+   "lon": -28.8,
+   "lat": 35.45,
+   "residents": 981
+  },
+  {
+   "id": "L07",
+   "country_id": "C02",
+   "name": "Rosethorn",
+   "tier": "secondary",
+   "lon": -29.55,
+   "lat": 36.25,
+   "residents": 1012
+  },
+  {
+   "id": "L08",
+   "country_id": "C02",
+   "name": "Elswick",
+   "tier": "secondary",
+   "lon": -28.25,
+   "lat": 36.6,
+   "residents": 1009
+  },
+  {
+   "id": "L09",
+   "country_id": "C03",
+   "name": "North Mere",
+   "tier": "hub",
+   "lon": -25.0,
+   "lat": 35.0,
+   "residents": 1030
+  },
+  {
+   "id": "L10",
+   "country_id": "C03",
+   "name": "Bracken",
+   "tier": "secondary",
+   "lon": -23.8,
+   "lat": 35.45,
+   "residents": 986
+  },
+  {
+   "id": "L11",
+   "country_id": "C03",
+   "name": "Sedgeport",
+   "tier": "secondary",
+   "lon": -24.55,
+   "lat": 36.25,
+   "residents": 983
+  },
+  {
+   "id": "L12",
+   "country_id": "C03",
+   "name": "Larkbridge",
+   "tier": "secondary",
+   "lon": -23.25,
+   "lat": 36.6,
+   "residents": 1001
+  },
+  {
+   "id": "L13",
+   "country_id": "C04",
+   "name": "Lake Vesper",
+   "tier": "hub",
+   "lon": -35.0,
+   "lat": 40.0,
+   "residents": 1001
+  },
+  {
+   "id": "L14",
+   "country_id": "C04",
+   "name": "Ashmill",
+   "tier": "secondary",
+   "lon": -33.8,
+   "lat": 40.45,
+   "residents": 1007
+  },
+  {
+   "id": "L15",
+   "country_id": "C04",
+   "name": "Bramble Quay",
+   "tier": "secondary",
+   "lon": -34.55,
+   "lat": 41.25,
+   "residents": 983
+  },
+  {
+   "id": "L16",
+   "country_id": "C04",
+   "name": "Low Heath",
+   "tier": "secondary",
+   "lon": -33.25,
+   "lat": 41.6,
+   "residents": 1009
+  },
+  {
+   "id": "L17",
+   "country_id": "C05",
+   "name": "Southpoint",
+   "tier": "hub",
+   "lon": -30.0,
+   "lat": 40.0,
+   "residents": 981
+  },
+  {
+   "id": "L18",
+   "country_id": "C05",
+   "name": "New Kiln",
+   "tier": "secondary",
+   "lon": -28.8,
+   "lat": 40.45,
+   "residents": 1005
+  },
+  {
+   "id": "L19",
+   "country_id": "C05",
+   "name": "Red Fen",
+   "tier": "secondary",
+   "lon": -29.55,
+   "lat": 41.25,
+   "residents": 1001
+  },
+  {
+   "id": "L20",
+   "country_id": "C05",
+   "name": "Old Orchard",
+   "tier": "secondary",
+   "lon": -28.25,
+   "lat": 41.6,
+   "residents": 1013
+  },
+  {
+   "id": "L21",
+   "country_id": "C06",
+   "name": "Cape Lantern",
+   "tier": "hub",
+   "lon": -25.0,
+   "lat": 40.0,
+   "residents": 1002
+  },
+  {
+   "id": "L22",
+   "country_id": "C06",
+   "name": "Clearbrook",
+   "tier": "secondary",
+   "lon": -23.8,
+   "lat": 40.45,
+   "residents": 995
+  },
+  {
+   "id": "L23",
+   "country_id": "C06",
+   "name": "High Dune",
+   "tier": "secondary",
+   "lon": -24.55,
+   "lat": 41.25,
+   "residents": 1010
+  },
+  {
+   "id": "L24",
+   "country_id": "C06",
+   "name": "Willow Head",
+   "tier": "secondary",
+   "lon": -23.25,
+   "lat": 41.6,
+   "residents": 993
+  }
+ ],
+ "organizations": [
+  {
+   "id": "K01",
+   "parent_id": null,
+   "name": "Estuary Consortium",
+   "level": "consortium"
+  },
+  {
+   "id": "K02",
+   "parent_id": null,
+   "name": "Crosswind Consortium",
+   "level": "consortium"
+  },
+  {
+   "id": "K03",
+   "parent_id": null,
+   "name": "Mosaic Consortium",
+   "level": "consortium"
+  },
+  {
+   "id": "K04",
+   "parent_id": null,
+   "name": "Headland Consortium",
+   "level": "consortium"
+  },
+  {
+   "id": "I01",
+   "parent_id": "K01",
+   "name": "Meridian Lab",
+   "level": "institute"
+  },
+  {
+   "id": "U01",
+   "parent_id": "I01",
+   "name": "Meridian Lab Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U02",
+   "parent_id": "I01",
+   "name": "Meridian Lab Operations",
+   "level": "unit"
+  },
+  {
+   "id": "I02",
+   "parent_id": "K01",
+   "name": "Quayside Institute",
+   "level": "institute"
+  },
+  {
+   "id": "U03",
+   "parent_id": "I02",
+   "name": "Quayside Institute Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U04",
+   "parent_id": "I02",
+   "name": "Quayside Institute Operations",
+   "level": "unit"
+  },
+  {
+   "id": "I03",
+   "parent_id": "K01",
+   "name": "Alder Materials Office",
+   "level": "institute"
+  },
+  {
+   "id": "U05",
+   "parent_id": "I03",
+   "name": "Alder Materials Office Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U06",
+   "parent_id": "I03",
+   "name": "Alder Materials Office Operations",
+   "level": "unit"
+  },
+  {
+   "id": "I04",
+   "parent_id": "K02",
+   "name": "Talmere Civic Lab",
+   "level": "institute"
+  },
+  {
+   "id": "U07",
+   "parent_id": "I04",
+   "name": "Talmere Civic Lab Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U08",
+   "parent_id": "I04",
+   "name": "Talmere Civic Lab Operations",
+   "level": "unit"
+  },
+  {
+   "id": "I05",
+   "parent_id": "K02",
+   "name": "North Mere College",
+   "level": "institute"
+  },
+  {
+   "id": "U09",
+   "parent_id": "I05",
+   "name": "North Mere College Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U10",
+   "parent_id": "I05",
+   "name": "North Mere College Operations",
+   "level": "unit"
+  },
+  {
+   "id": "I06",
+   "parent_id": "K02",
+   "name": "Bracken Testing Office",
+   "level": "institute"
+  },
+  {
+   "id": "U11",
+   "parent_id": "I06",
+   "name": "Bracken Testing Office Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U12",
+   "parent_id": "I06",
+   "name": "Bracken Testing Office Operations",
+   "level": "unit"
+  },
+  {
+   "id": "I07",
+   "parent_id": "K03",
+   "name": "Vesper Design Institute",
+   "level": "institute"
+  },
+  {
+   "id": "U13",
+   "parent_id": "I07",
+   "name": "Vesper Design Institute Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U14",
+   "parent_id": "I07",
+   "name": "Vesper Design Institute Operations",
+   "level": "unit"
+  },
+  {
+   "id": "I08",
+   "parent_id": "K03",
+   "name": "Ashmill Field Office",
+   "level": "institute"
+  },
+  {
+   "id": "U15",
+   "parent_id": "I08",
+   "name": "Ashmill Field Office Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U16",
+   "parent_id": "I08",
+   "name": "Ashmill Field Office Operations",
+   "level": "unit"
+  },
+  {
+   "id": "I09",
+   "parent_id": "K03",
+   "name": "Southpoint Lab",
+   "level": "institute"
+  },
+  {
+   "id": "U17",
+   "parent_id": "I09",
+   "name": "Southpoint Lab Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U18",
+   "parent_id": "I09",
+   "name": "Southpoint Lab Operations",
+   "level": "unit"
+  },
+  {
+   "id": "I10",
+   "parent_id": "K04",
+   "name": "Dispatch Exchange",
+   "level": "institute"
+  },
+  {
+   "id": "U19",
+   "parent_id": "I10",
+   "name": "Dispatch Exchange Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U20",
+   "parent_id": "I10",
+   "name": "Dispatch Exchange Operations",
+   "level": "unit"
+  },
+  {
+   "id": "I11",
+   "parent_id": "K04",
+   "name": "Lantern College",
+   "level": "institute"
+  },
+  {
+   "id": "U21",
+   "parent_id": "I11",
+   "name": "Lantern College Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U22",
+   "parent_id": "I11",
+   "name": "Lantern College Operations",
+   "level": "unit"
+  },
+  {
+   "id": "I12",
+   "parent_id": "K04",
+   "name": "Dune Municipal Office",
+   "level": "institute"
+  },
+  {
+   "id": "U23",
+   "parent_id": "I12",
+   "name": "Dune Municipal Office Methods",
+   "level": "unit"
+  },
+  {
+   "id": "U24",
+   "parent_id": "I12",
+   "name": "Dune Municipal Office Operations",
+   "level": "unit"
+  }
+ ],
+ "projects": [
+  {
+   "id": "J01",
+   "name": "Shared Bench"
+  },
+  {
+   "id": "J02",
+   "name": "Field Clinics"
+  },
+  {
+   "id": "J03",
+   "name": "Repair Methods"
+  },
+  {
+   "id": "J04",
+   "name": "Inventory Review"
+  }
+ ]
+}
