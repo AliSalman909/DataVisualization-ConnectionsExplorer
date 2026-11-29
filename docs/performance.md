@@ -54,3 +54,52 @@ A later run in a warm browser tab (the dialog's own run) gave a 0.56 s page load
 - **Messages sit in typed arrays** (one per column), and they are in time order, so a date range is one contiguous slice found through a per-day index rather than a scan.
 - A filter change recomputes about 5 ms of counts (measured in Node by `analysis/check_platform.mjs`). The rest of each interaction is D3 redrawing the views and the browser painting.
 - The evidence table renders 200 rows at a time ("show 200 more"). The map draws the largest flows (the rule is stated under it), with every row still listed in the evidence panel.
+
+## Second device: Usman Haroon's laptop
+
+| | |
+|---|---|
+| Laptop / CPU / RAM | Model code 20VE / 11th Gen Intel Core i5-1135G7 @ 2.40 GHz (4 cores, 8 threads) / 8 GB (7.79 GB usable) |
+| Logical CPU cores | 8 |
+| OS | Windows 11 Home, version 26H2 (OS build 26300.9974) |
+| Browser | Opera (Chromium 157), normal window |
+| Power | Plugged in and charging (battery rose from 91% to 93% during the runs) |
+| Server | `python serve.py` on the same machine |
+| Dataset | Full dataset: 218,291 messages, 13,618 trips, 2,250 shipments, 47 events, 1,259 check-ins, 24,012 accounts |
+
+**Method.** On 29 Nov 2026, the header's **Timing test** button was run three times, each after a full reload (Ctrl+Fn+F5) so the data files were fetched again. Every median below is taken over those three runs. A first load before these runs, with a cold browser, took 1.76 s to be ready; it is not included in the tables.
+
+### Load (3 full reloads)
+
+| Step | Run 1 | Run 2 | Run 3 | Median |
+|---|---|---|---|---|
+| Fetch 11.3 MB of preprocessed data | 126 ms | 123 ms | 122 ms | 123 ms |
+| Parse and index | 221 ms | 216 ms | 202 ms | 216 ms |
+| First render of all views | 55 ms | 52 ms | 56 ms | 55 ms |
+| **Page ready (from navigation start)** | 623 ms | 615 ms | 582 ms | **615 ms** |
+
+### Interaction (click until the browser has painted the result)
+
+| Interaction | Run 1 | Run 2 | Run 3 | Median |
+|---|---|---|---|---|
+| Timeline: select H1 | 64 | 65 | 62 | 64 ms |
+| Timeline: pin H1 as A, select H2 | 93 | 92 | 93 | 93 ms |
+| Sidebar: organization = Dispatch Exchange | 72 | 71 | 67 | 71 ms |
+| Sidebar: project = J04 members | 76 | 64 | 104 | 76 ms |
+| Sidebar: topic = methods | 65 | 67 | 62 | 65 ms |
+| Reset all filters | 88 | 80 | 84 | 84 ms |
+| Map: switch to shipments | 45 | 50 | 36 | 45 ms |
+| Map: group by country | 33 | 33 | 32 | 33 ms |
+| Map: back to trips by city | 55 | 50 | 49 | 50 ms |
+| Map: select Port Alder | 69 | 56 | 52 | 56 ms |
+| Network: select Meridian Lab → Dispatch Exchange | 66 | 112 | 103 | 103 ms |
+| Network: unit level (24×24) | 64 | 70 | 73 | 70 ms |
+| Tree: snapshot 1 Jul | 29 | 29 | 22 | 29 ms |
+| Questions: Question 2 cities tab | 33 | 33 | 33 | 33 ms |
+| Evidence: search 'calibration' | 34 | 34 | 34 | 34 ms |
+| Reset all filters | 55 | 39 | 66 | 55 ms |
+| **Run median / slowest** | 64 / 93 | 60 / 112 | 62 / 104 | **63 / 112 ms** |
+
+Across all 48 interaction measurements (3 runs × 16 steps), the median was 63 ms, the fastest 22 ms and the slowest 112 ms. Every interaction stayed under about 0.11 s.
+
+Measured by Usman Haroon (22i-1177).
