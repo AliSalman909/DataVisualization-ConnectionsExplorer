@@ -154,3 +154,13 @@ Across all 48 interaction measurements (3 runs × 16 steps), the median was 122 
 Parsing and indexing is the slowest step on this machine (562 ms, against 216 ms on the second device and 247 ms on the first), and it is what carries page-ready past one second. The interaction times sit roughly twice the second device's while keeping the same shape: the grouped map and tree steps are the quickest, and pinning a timeline period against another is the slowest.
 
 Measured by Hamza Farooq (22i-0912).
+
+## Member contributions
+
+The full table, with the files each member owns and the number each traces in the demo, is in the "Contributions" section of `README.md`. In short:
+
+- **Ali Bin Salman (22i-0894):** data pipeline and validation (`scripts/preprocess.py`), data loading and the shared filter state, the sidebar filters, and the timeline with period A vs B comparison.
+- **Usman Haroon (22i-1177):** the flow map (trips and shipments modes), the evidence panel, the Question 2 city comparison, Finding 2, and the timing test (`js/perf.js`, `analysis/measure_timing.mjs`) with this note.
+- **Hamza Farooq (22i-0912):** the communication matrix, the organization tree, the Question 1 project table, the investigation plan, Finding 1, and the independent checks of the findings.
+
+Shared: choosing the two questions, reviewing each other's views, the code review and bug-fix pass, and rehearsing the live tests.
