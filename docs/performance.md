@@ -103,3 +103,54 @@ A later run in a warm browser tab (the dialog's own run) gave a 0.56 s page load
 Across all 48 interaction measurements (3 runs × 16 steps), the median was 63 ms, the fastest 22 ms and the slowest 112 ms. Every interaction stayed under about 0.11 s.
 
 Measured by Usman Haroon (22i-1177).
+
+## Third device: Hamza Farooq's laptop
+
+| | |
+|---|---|
+| Device / CPU / RAM | DESKTOP-JH0MP8V / AMD Ryzen 7 7730U with Radeon Graphics @ 2.00 GHz (8 cores, 16 threads) / 16 GB (13.9 GB usable) |
+| Graphics | AMD Radeon (TM) Graphics (2 GB) |
+| Logical CPU cores | 16 |
+| OS | Windows 11 Home (OS build 10.0.26200), 64-bit, x64-based processor |
+| Browser | Chrome 158, normal window |
+| Server | `python serve.py` on the same machine |
+| Dataset | Full dataset: 218,291 messages, 13,618 trips, 2,250 shipments, 47 events, 1,259 check-ins, 24,012 accounts |
+
+**Method.** On 30 Nov 2026, the header's **Timing test** button was run three times (13:36, 13:37 and 13:38), each after a full page reload, so the load figures below are three separate page loads rather than three runs on one load. Every median is taken over those three runs.
+
+### Load (3 full reloads)
+
+| Step | Run 1 | Run 2 | Run 3 | Median |
+|---|---|---|---|---|
+| Fetch 11.3 MB of preprocessed data | 116 ms | 121 ms | 118 ms | 118 ms |
+| Parse and index | 497 ms | 600 ms | 562 ms | 562 ms |
+| First render of all views | 132 ms | 169 ms | 152 ms | 152 ms |
+| **Page ready (from navigation start)** | 1021 ms | 1165 ms | 1053 ms | **1053 ms** |
+
+### Interaction (click until the browser has painted the result)
+
+| Interaction | Run 1 | Run 2 | Run 3 | Median |
+|---|---|---|---|---|
+| Timeline: select H1 | 150 | 161 | 157 | 157 ms |
+| Timeline: pin H1 as A, select H2 | 195 | 197 | 224 | 197 ms |
+| Sidebar: organization = Dispatch Exchange | 164 | 150 | 133 | 150 ms |
+| Sidebar: project = J04 members | 170 | 152 | 134 | 152 ms |
+| Sidebar: topic = methods | 127 | 148 | 117 | 127 ms |
+| Reset all filters | 173 | 200 | 183 | 183 ms |
+| Map: switch to shipments | 84 | 85 | 84 | 84 ms |
+| Map: group by country | 33 | 32 | 33 | 33 ms |
+| Map: back to trips by city | 101 | 100 | 100 | 100 ms |
+| Map: select Port Alder | 99 | 117 | 137 | 117 ms |
+| Network: select Meridian Lab → Dispatch Exchange | 151 | 171 | 148 | 151 ms |
+| Network: unit level (24×24) | 133 | 134 | 135 | 134 ms |
+| Tree: snapshot 1 Jul | 33 | 28 | 32 | 32 ms |
+| Questions: Question 2 cities tab | 50 | 33 | 33 | 33 ms |
+| Evidence: search 'calibration' | 83 | 84 | 83 | 83 ms |
+| Reset all filters | 84 | 83 | 83 | 83 ms |
+| **Run median / slowest** | 114 / 195 | 126 / 200 | 125 / 224 | **122 / 224 ms** |
+
+Across all 48 interaction measurements (3 runs × 16 steps), the median was 122 ms, the fastest 28 ms and the slowest 224 ms. Every interaction stayed under about 0.23 s.
+
+Parsing and indexing is the slowest step on this machine (562 ms, against 216 ms on the second device and 247 ms on the first), and it is what carries page-ready past one second. The interaction times sit roughly twice the second device's while keeping the same shape: the grouped map and tree steps are the quickest, and pinning a timeline period against another is the slowest.
+
+Measured by Hamza Farooq (22i-0912).
